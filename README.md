@@ -19,6 +19,13 @@ The repository is structured sequentially to follow a step-by-step learning path
         *   Managing dynamic tool execution with `ToolNode`.
         *   Streaming response states and visualizing agent graphs using Mermaid.
 
+*   **`HumanAssistance/`**: Human-in-the-loop (HITL) workflows.
+    *   `humanintheloop.ipynb`: Implementation of interactive human assistance:
+        *   Using `interrupt()` to pause the graph execution and request human feedback or guidance.
+        *   Persisting conversation history and graph state using checkpointers (`MemorySaver`).
+        *   Resuming graph execution by sending human input via `Command(resume=...)`.
+        *   Implementing custom human-in-the-loop tools alongside search tools.
+
 ---
 
 ## 🛠️ Key LangGraph Concepts Covered
@@ -29,6 +36,8 @@ The repository is structured sequentially to follow a step-by-step learning path
     *   **Conditional Edges**: Decision points that route execution dynamically based on the current state.
 3.  **Tool Integration**: Binding external search tools (`TavilySearch`) and custom python functions (e.g. `multiply`) to the LLM, enabling tool-use capabilities.
 4.  **Graph Compilation & Visualization**: Compiling graphs into executables and drawing them dynamically to visualize complex workflows.
+5.  **Human-in-the-Loop (HITL)**: Pausing execution using `interrupt()` and resuming with `Command(resume=...)` to incorporate human oversight, validation, or steering.
+6.  **Persistence & Memory**: Implementing state checkpointing (`MemorySaver`) to enable conversational memory and session tracking across multiple turns.
 
 ---
 
